@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifying Content & Styles:</title>
+</head>
+
+<body>
+    <div id="descrtip" style="border: 2;">
+        <p>Lorem ipsum dolor sit amet.</p>
+        <!-- <img id="image" src="old image" alt="old title"> -->
+    </div>
+    <div id="box">Meassage</div>
+
+
+    <!-- javascript -->
+    <script>
+        // ======================= Modifying Content & Styles: =======================
+        const descEle = document.getElementById("descrtip") || null;
+        const imageEle = document.getElementById("image") || null;
+        const boxEle = document.getElementById("box") || null;
+
+        // check element
+
+        if (descEle) {
+            console.log("Successflly!");
+
+        }
+        else {
+            console.log("ele error");
+
+        }
+        // ========= InnerHTML =========
+        // innerHTML សំរាប់ផ្លាស់ប្ដូរនូវ Contents HTML
+        descEle.innerHTML = "<h1>Hello Bro!</h1>";
+        descEle.innerHTML = "Hello Bro!";
+
+        // ========= TextContent =========
+        descEle.textContent = "<h1>Hello Bro!</h1>";
+        descEle.textContent = "Hello Bro!";
+
+        // ========= Attribute =========
+        //​ Attribute សំរាប់ផ្លាស់ប្ដូរនូវ Contents HTMLតាមរយេះ Attribute
+        // imageEle.scr = "new image";
+        // imageEle.alt = "new title";
+        // setAttribute​ សំរាប់ផ្លាស់ប្ដូរនូវ Contents HTML
+        // imageEle.setAttribute("Attribute name", "Value of attribute")
+        // imageEle.setAttribute("src", "image/././")
+
+        // ========= Style =========
+        boxEle.style.backgroundColor = "red"
+        boxEle.style.width = "200px"
+        boxEle.style.height = "200px"
+        boxEle.style.color = "white"
+        boxEle.style.display = "flex"
+        boxEle.style.justifyContent = "center"
+        boxEle.style.alignItems = "center"
+        boxEle.style.fontSize = "32px"
+    </script>
+</body>
+
+</html>

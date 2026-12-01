@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+    <link rel="stylesheet" href="../../bootstrap-5.3.8-dist/css/bootstrap.css">
+</head>
+<body>
+    <form class="p-4 text-bg-light" style="width: 25rem;">
+        <h1 class="text-center">Form</h1>
+        <div class="mt-3">
+            <input type="text" class="form-control" placeholder="Name">
+        </div>        
+        <div class="mt-3">
+            <input type="email" class="form-control" placeholder="example@gmail.com">
+        </div>
+        <div class="mt-3">
+            <input type="number" class="form-control" placeholder="Number of Guests">
+        </div>
+        <div class="mt-3">
+            <label class="form-label">Will You Attend?</label>
+            <div class="form-group">
+                <input type="radio">
+                <label class="form-label">Yes</label>
+                <input type="radio" class="ms-3">
+                <label class="form-label">No</label>
+            </div>
+        </div>
+        <div class="mt-3">
+            <label class="form-label">Meal Preference</label>
+            <select class="form-select">
+                <option value="1">option1</option>
+                <option value="2">option2</option>
+            </select>
+        </div>
+        <div class="mt-3">
+            <textarea class="form-control" rows="3">Additional Note</textarea>
+        </div>
+        <div class="mt-3">
+            <button class="btn btn-success w-100">Submit</button>
+        </div>
+    </form>
+</body>
+</html>

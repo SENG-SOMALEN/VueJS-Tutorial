@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>function practice</title>
+</head>
+
+<body>
+    <script>
+        const php = 50;
+        const python = 50;
+        const html = 50;
+        const js = 50;
+
+        // function table
+        const table = () => {
+            document.write("<table border='1' cellpadding='5' cellspacing='0'>")
+            document.write("<thead>")
+            document.write("<tr>")
+            document.write("<th>N.O</th>")
+            document.write("<th>php</th>")
+            document.write("<th>html</th>")
+            document.write("<th>js</th>")
+            document.write("<th>python</th>")
+            document.write("<th>total</th>")
+            document.write("<th>average</th>")
+            document.write("<th>grade</th>")
+            document.write("</tr>")
+            document.write("</thead>")
+            document.write("<tbody>")
+            document.write("<tr>")
+            document.write("<td>001</td>")
+            document.write(`<td>${php}</td>`)
+            document.write(`<td>${html}</td>`)
+            document.write(`<td>${js}</td>`)
+            document.write(`<td>${python}</td>`)
+            document.write(`<td>${total(php, html, js, python)}</td>`)
+            document.write(`<td>${average(total(php, html, js, python))}</td>`)
+            document.write(`<td>${grade(average(total(php, html, js, python)))}</td>`)
+            document.write("</tr>")
+            document.write("</tbody>")
+            document.write("</table>")
+        };
+        table();
+
+        // function calculator
+        const total = (php, html, js, python) => {
+            return php + html + js + python;
+        };
+
+        const average = (total) => {
+            return total / 4;
+        };
+
+        const grade = (average) => {
+            if (average >= 90) {
+                return "A+";
+            } else if (average >= 80) {
+                return "A";
+            } else if (average >= 70) {
+                return "B+";
+            } else if (average >= 60) {
+                return "B";
+            } else if (average >= 50) {
+                return "C+";
+            } else if (average >= 40) {
+                return "C";
+            } else if (average >= 30) {
+                return "D+";
+            } else if (average >= 20) {
+                return "D";
+            } else {
+                return "F";
+            }
+        };
+    </script>
+</body>
+
+</html>

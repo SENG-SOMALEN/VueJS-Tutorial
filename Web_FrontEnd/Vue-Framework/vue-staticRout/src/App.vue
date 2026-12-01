@@ -1,0 +1,12 @@
+<script setup>
+    
+</script>
+
+<template>
+    <nav class="space-x-5 flex justify-center">
+      <router-link to="/">Home</router-link>
+      <router-link to="/about">About</router-link>
+      <router-link to="/contact" >Contact</router-link>
+    </nav>
+    <router-view></router-view>
+</template>

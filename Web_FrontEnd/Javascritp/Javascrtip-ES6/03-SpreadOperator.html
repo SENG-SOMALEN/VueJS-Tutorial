@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spread Operator</title>
+</head>
+<body>
+    <script>
+        // ===== Spread Operator [...] =====
+        // spread operator is a new syntax for expanding an array or object into individual elements.
+        // spread operator is a convenient way to expand an array or object into individual elements. 
+        // Spread Operator នៅក្នុង ES6 គឺអនុញ្ញាតអោយអ្នក Copy, Combine នឹង Merge Array ឬ Object ដែលមានហើយ ទៅជា Array ឬ Object ថ្មីបានយ៉ាងងាយស្រួល។
+        // វារោយ three dots (...) ។ 
+
+
+        // ===== Example 1: Using Spread Operator with Arrays
+        const originalArray = [1, 2, 3];
+
+        // Using spread operator to create a new array
+        const newArray = [...originalArray,4 ,5]; // combining original array with new elements
+
+        document.write(`<h1>Original Array: ${originalArray.join(", ")}</h1>`);
+
+        document.write(`<h1>New Array: ${newArray.join(", ")} </h1>`);
+
+        // ===== Example 2: Using Spread Operator with Objects
+        const originalObject = { name: "John", age: 30 };
+        // Using spread operator to create a new object
+        const newObject = { ...originalObject, city: "New York" };
+        console.log(newObject)
+        console.log(originalObject) 
+
+        // object to string cannot be directly displayed in HTML, so we use JSON.stringify() to convert the object into a string format that can be displayed.
+        document.write(`<h1>Original Object: ${JSON.stringify(originalObject)}</h1>`);
+        document.write(`<h1>New Object: ${JSON.stringify(newObject)} </h1>`);
+
+        // ===== Example 3: Using Spread Operator to Merge Arrays
+        const array1 = [1, 2, 3];
+        const array2 = [4, 5, 6];
+
+        // Using spread operator to merge two arrays
+        const mergedArray = [...array1, ...array2]
+
+        document.write(`<h1>Merged Array: ${mergedArray.join(", ")} </h1>`);
+
+        // ===== Example 4: Using Spread Operator to Merge Array Objects
+        const product1 = [
+            { id: 1, name: "Product A" },
+            { id: 2, name: "Product B" }
+        ];
+
+        const product2 = [
+            { id: 3, name: "Product C" },
+            { id: 4, name: "Product D" }
+        ];
+
+        // Using spread operator to merge two arrays of objects
+        const mergedProducts = [...product1, ...product2];
+        console.log(mergedProducts)
+    </script>
+</body>
+</html>

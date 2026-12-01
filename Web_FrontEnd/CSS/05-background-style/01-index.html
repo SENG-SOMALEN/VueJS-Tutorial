@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>background-image</title>
+    <style>
+        *{
+            margin: 0;padding: 0;box-sizing: border-box;
+        }
+        body{
+            min-height: 100vh;
+        }
+        .image-contant{
+            background-image: linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0.8),
+                rgba(0, 0, 0, 0.5),
+                rgba(0, 0, 0, 0.8)
+            ), url("https://assets.nflxext.com/ffe/siteui/vlv3/d13e2d55-5cdd-48c0-a55b-4b292d0b9889/web/KH-en-20251229-TRIFECTA-perspective_04412aac-5bdb-42ef-a641-27c66af293e8_large.jpg");
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+        .image-contant > h2{
+            padding-top: 150px;
+            font-weight: 900;
+            font-size: 46px;
+            text-align: center;
+            color: whitesmoke;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        ul{
+            display: flex;
+            align-items: center;
+            list-style: none;
+            padding: 20px 106px;
+        }
+        .left{
+            flex: 1;
+            color: red;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 24px;
+            font-weight: 900;
+        }
+        .right button{
+            padding: 10px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            background-color: red;
+            border: none;
+            color: white;
+            border-radius: 17px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="image-contant">
+        <ul>
+            <div class="left"><h1>NewFilx</h1></div>
+            <div class="right"><button>SIGN</button></div>
+        </ul>
+        <h2>Unlimited movies, TV <br>shows, and more</h2>
+        
+    </div>
+</body>
+</html>

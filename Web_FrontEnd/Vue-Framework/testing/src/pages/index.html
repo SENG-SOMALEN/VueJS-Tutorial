@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON — Shopping Cart</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.3/cdn.min.js" defer></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #faf8f5;
+      --warm-white: #f5f2ee;
+      --stone: #e8e2d9;
+      --taupe: #c4b9aa;
+      --mink: #8a7d6e;
+      --bark: #5c4f3d;
+      --espresso: #2d241a;
+      --gold: #b8965a;
+      --gold-light: #d4af72;
+      --sage: #7a8c75;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--espresso);
+      min-height: 100vh;
+    }
+
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--warm-white); }
+    ::-webkit-scrollbar-thumb { background: var(--taupe); border-radius: 2px; }
+
+    /* Animations */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -468px 0; }
+      100% { background-position: 468px 0; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(184,150,90,0.3); }
+      50% { box-shadow: 0 0 0 8px rgba(184,150,90,0); }
+    }
+
+    .animate-fade-slide { animation: fadeSlideIn 0.5s ease forwards; }
+    .animate-fade { animation: fadeIn 0.4s ease forwards; }
+    .animate-scale { animation: scaleIn 0.4s ease forwards; }
+
+    .shimmer {
+      background: linear-gradient(to right, var(--stone) 8%, var(--warm-white) 18%, var(--stone) 33%);
+      background-size: 800px 100%;
+      animation: shimmer 1.4s linear infinite;
+    }
+
+    /* Cart item */
+    .cart-item {
+      transition: all 0.3s ease;
+    }
+    .cart-item:hover {
+      background: rgba(255,255,255,0.7);
+    }
+    .cart-item-enter-active { transition: all 0.4s ease; }
+    .cart-item-leave-active { transition: all 0.35s ease; }
+    .cart-item-enter-from { opacity: 0; transform: translateX(-20px); }
+    .cart-item-leave-to { opacity: 0; transform: translateX(20px) scale(0.95); }
+
+    /* Product image hover */
+    .product-img-wrap { overflow: hidden; }
+    .product-img-wrap img {
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .product-img-wrap:hover img { transform: scale(1.08); }
+
+    /* Buttons */
+    .btn-qty {
+      width: 32px; height: 32px;
+      border: 1px solid var(--stone);
+      background: white;
+      color: var(--bark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 16px; line-height: 1;
+      user-select: none;
+    }
+    .btn-qty:hover {
+      background: var(--espresso);
+      border-color: var(--espresso);
+      color: white;
+      transform: scale(1.1);
+    }
+    .btn-qty:active { transform: scale(0.95); }
+
+    .btn-remove {
+      color: var(--taupe);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .btn-remove:hover { color: #c0392b; transform: scale(1.15); }
+
+    .btn-checkout {
+      background: var(--espresso);
+      color: var(--cream);
+      letter-spacing: 0.12em;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 18px 32px;
+      border-radius: 2px;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid var(--espresso);
+      text-transform: uppercase;
+    }
+    .btn-checkout:hover {
+      background: var(--bark);
+      border-color: var(--bark);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(45,36,26,0.2);
+    }
+    .btn-checkout:active { transform: translateY(0); }
+
+    .btn-promo {
+      background: transparent;
+      color: var(--espresso);
+      border: 1px solid var(--espresso);
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 14px 20px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .btn-promo:hover { background: var(--espresso); color: white; }
+
+    /* Promo input */
+    .promo-input {
+      border: 1px solid var(--stone);
+      background: white;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--espresso);
+      border-radius: 2px 0 0 2px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .promo-input:focus { border-color: var(--mink); }
+    .promo-input::placeholder { color: var(--taupe); }
+
+    /* Summary card */
+    .summary-card {
+      background: white;
+      border: 1px solid var(--stone);
+      border-radius: 4px;
+      box-shadow: 0 4px 32px rgba(45,36,26,0.06);
+    }
+
+    /* Gold accent line */
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Divider */
+    .divider { border-color: var(--stone); }
+
+    /* Nav breadcrumb */
+    .breadcrumb-link {
+      color: var(--mink);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .breadcrumb-link:hover { color: var(--espresso); }
+
+    /* Badge */
+    .badge {
+      background: var(--espresso);
+      color: white;
+      border-radius: 50%;
+      width: 22px; height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    /* Sticky sidebar */
+    @media (min-width: 1024px) {
+      .sticky-sidebar {
+        position: sticky;
+        top: 32px;
+      }
+    }
+
+    /* Empty state */
+    .empty-icon {
+      width: 80px; height: 80px;
+      border: 1.5px solid var(--stone);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    /* Discount badge */
+    .discount-tag {
+      background: rgba(122,140,117,0.12);
+      color: var(--sage);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Quantity display */
+    .qty-display {
+      min-width: 36px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--espresso);
+    }
+
+    /* Category tag */
+    .category-tag {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mink);
+    }
+
+    /* Price display */
+    .price-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--espresso);
+    }
+
+    /* Trust badges */
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--mink);
+      letter-spacing: 0.04em;
+    }
+
+    /* Hover underline for continue shopping */
+    .link-underline {
+      position: relative;
+      color: var(--bark);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .link-underline::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 1px;
+      background: var(--bark);
+      transition: width 0.3s ease;
+    }
+    .link-underline:hover::after { width: 100%; }
+
+    /* Skeleton */
+    .skeleton-item {
+      border-radius: 4px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <!-- NAV BAR -->
+  <nav style="background: white; border-bottom: 1px solid var(--stone);">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between;">
+      <div class="font-display" style="font-size: 22px; letter-spacing: 0.15em; color: var(--espresso);">MAISON</div>
+      <div style="display: flex; gap: 32px;">
+        <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mink); cursor: pointer;">Collections</span>
+        <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mink); cursor: pointer;">About</span>
+        <span style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mink); cursor: pointer;">Contact</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 96px;">
+
+    <!-- BREADCRUMB + HEADER -->
+    <div style="margin-bottom: 48px;" class="animate-fade-slide">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+        <span class="breadcrumb-link">Home</span>
+        <span style="color: var(--taupe); font-size: 12px;">›</span>
+        <span class="breadcrumb-link">Shop</span>
+        <span style="color: var(--taupe); font-size: 12px;">›</span>
+        <span style="font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--espresso);">Cart</span>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 16px;">
+        <h1 class="font-display" style="font-size: clamp(36px,5vw,52px); font-weight: 300; letter-spacing: 0.04em; color: var(--espresso); line-height: 1;">
+          Shopping Cart
+        </h1>
+        <span v-if="!isLoading && cartItems.length > 0" class="badge">{{ totalItems }}</span>
+      </div>
+      <div class="gold-line" style="margin-top: 20px; max-width: 120px;"></div>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div v-if="isLoading" style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+      <div v-for="i in 3" :key="i" class="skeleton-item" style="background: white; border: 1px solid var(--stone); padding: 24px; display: flex; gap: 20px; align-items: center;">
+        <div class="shimmer" style="width: 100px; height: 100px; border-radius: 4px; flex-shrink: 0;"></div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 10px;">
+          <div class="shimmer" style="height: 14px; border-radius: 2px; width: 40%;"></div>
+          <div class="shimmer" style="height: 18px; border-radius: 2px; width: 60%;"></div>
+          <div class="shimmer" style="height: 12px; border-radius: 2px; width: 30%;"></div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+          <div class="shimmer" style="height: 20px; border-radius: 2px; width: 80px;"></div>
+          <div class="shimmer" style="height: 32px; border-radius: 20px; width: 100px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART CONTENT -->
+    <div v-else-if="cartItems.length > 0"
+      style="display: grid; grid-template-columns: 1fr; gap: 32px;"
+      :style="{ gridTemplateColumns: 'minmax(0, 1fr)' }">
+
+      <div style="display: flex; flex-direction: column; gap: 0;">
+
+        <!-- Continue Shopping -->
+        <div style="margin-bottom: 24px;">
+          <span class="link-underline" @click="addSampleItem">← Continue Shopping</span>
+        </div>
+
+        <!-- Items List -->
+        <div style="display: flex; flex-direction: column; border: 1px solid var(--stone); border-radius: 4px; overflow: hidden; background: white;">
+
+          <!-- Table Header (desktop) -->
+          <div style="display: none; padding: 16px 24px; border-bottom: 1px solid var(--stone); background: var(--warm-white);"
+            class="desktop-header">
+            <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 40px; gap: 16px; align-items: center;">
+              <span style="font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mink);">Product</span>
+              <span style="font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mink); text-align: center;">Price</span>
+              <span style="font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mink); text-align: center;">Quantity</span>
+              <span style="font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mink); text-align: right;">Subtotal</span>
+              <span></span>
+            </div>
+          </div>
+
+          <!-- Cart Items -->
+          <transition-group name="cart-item" tag="div">
+            <div v-for="(item, index) in cartItems" :key="item.id"
+              class="cart-item"
+              :style="{
+                padding: '24px',
+                borderBottom: index < cartItems.length - 1 ? '1px solid var(--stone)' : 'none',
+                animationDelay: index * 0.08 + 's'
+              }"
+              style="animation: fadeSlideIn 0.5s ease forwards;">
+
+              <!-- Mobile/Tablet Layout -->
+              <div style="display: flex; gap: 20px; align-items: flex-start;">
+
+                <!-- Product Image -->
+                <div class="product-img-wrap" style="width: 100px; height: 100px; flex-shrink: 0; border-radius: 4px; overflow: hidden; border: 1px solid var(--stone);">
+                  <img :src="item.image" :alt="item.name"
+                    style="width: 100%; height: 100%; object-fit: cover;" />
+                </div>
+
+                <!-- Product Info -->
+                <div style="flex: 1; min-width: 0;">
+                  <div class="category-tag" style="margin-bottom: 4px;">{{ item.category }}</div>
+                  <div class="font-display" style="font-size: 18px; font-weight: 500; color: var(--espresso); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                    {{ item.name }}
+                  </div>
+                  <div style="font-size: 12px; color: var(--taupe); margin-bottom: 12px;">{{ item.variant }}</div>
+
+                  <!-- Mobile controls row -->
+                  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+
+                    <!-- Price -->
+                    <span class="price-tag">${{ item.price.toFixed(2) }}</span>
+
+                    <!-- Quantity Selector -->
+                    <div style="display: flex; align-items: center; gap: 4px;">
+                      <button class="btn-qty" @click="decreaseQty(item)">−</button>
+                      <span class="qty-display">{{ item.quantity }}</span>
+                      <button class="btn-qty" @click="increaseQty(item)">+</button>
+                    </div>
+
+                    <!-- Subtotal + Remove -->
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                      <span class="font-display" style="font-size: 18px; font-weight: 600; color: var(--espresso);">
+                        ${{ (item.price * item.quantity).toFixed(2) }}
+                      </span>
+                      <button class="btn-remove" @click="removeItem(item.id)" title="Remove item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14H6L5 6"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </transition-group>
+        </div>
+
+        <!-- Bottom actions -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 12px;">
+          <span style="font-size: 12px; color: var(--mink);">
+            {{ totalItems }} item{{ totalItems !== 1 ? 's' : '' }} in your cart
+          </span>
+          <button @click="clearCart"
+            style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--taupe); background: none; border: none; cursor: pointer; transition: color 0.2s;"
+            onmouseover="this.style.color='#c0392b'" onmouseout="this.style.color='var(--taupe)'">
+            Clear All Items
+          </button>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY SIDEBAR -->
+      <div class="sticky-sidebar" style="height: fit-content;">
+        <div class="summary-card" style="padding: 32px;">
+
+          <h2 class="font-display" style="font-size: 24px; font-weight: 400; margin-bottom: 24px; letter-spacing: 0.04em;">
+            Order Summary
+          </h2>
+
+          <div class="gold-line" style="margin-bottom: 24px;"></div>
+
+          <!-- Line Items -->
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;">
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 13px; color: var(--mink);">Subtotal ({{ totalItems }} items)</span>
+              <span style="font-size: 14px; color: var(--espresso);">${{ subtotal.toFixed(2) }}</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 13px; color: var(--mink);">Shipping</span>
+              <span v-if="shipping === 0" style="font-size: 13px; color: var(--sage);">Free</span>
+              <span v-else style="font-size: 14px; color: var(--espresso);">${{ shipping.toFixed(2) }}</span>
+            </div>
+
+            <div v-if="discount > 0" style="display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 13px; color: var(--mink);">Discount</span>
+                <span class="discount-tag">{{ promoApplied }}</span>
+              </div>
+              <span style="font-size: 14px; color: var(--sage);">−${{ discount.toFixed(2) }}</span>
+            </div>
+
+            <div v-if="subtotal < 200" style="font-size: 11px; color: var(--mink); padding: 10px 12px; background: var(--warm-white); border-radius: 2px; line-height: 1.5;">
+              Add ${{ (200 - subtotal).toFixed(2) }} more for <strong style="color: var(--bark);">free shipping</strong>
+            </div>
+          </div>
+
+          <!-- Free shipping progress -->
+          <div v-if="subtotal < 200" style="margin-bottom: 24px;">
+            <div style="height: 3px; background: var(--stone); border-radius: 2px; overflow: hidden;">
+              <div :style="{ width: Math.min((subtotal/200)*100, 100) + '%' }"
+                style="height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 2px; transition: width 0.5s ease;"></div>
+            </div>
+          </div>
+
+          <!-- Promo Code -->
+          <div style="margin-bottom: 24px;">
+            <div style="display: flex; gap: 0;">
+              <input
+                class="promo-input"
+                v-model="promoCode"
+                placeholder="Promo code"
+                @keyup.enter="applyPromo"
+                :disabled="discount > 0"
+              />
+              <button class="btn-promo" @click="applyPromo" :disabled="discount > 0"
+                :style="{ opacity: discount > 0 ? 0.5 : 1, borderRadius: '0 2px 2px 0', borderLeft: 'none' }">
+                {{ discount > 0 ? 'Applied' : 'Apply' }}
+              </button>
+            </div>
+            <div v-if="promoError" style="font-size: 11px; color: #c0392b; margin-top: 6px;">{{ promoError }}</div>
+            <div v-if="promoSuccess" style="font-size: 11px; color: var(--sage); margin-top: 6px;">{{ promoSuccess }}</div>
+          </div>
+
+          <hr class="divider" style="margin-bottom: 20px;" />
+
+          <!-- Total -->
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px;">
+            <span style="font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500;">Total</span>
+            <div style="text-align: right;">
+              <div class="font-display" style="font-size: 28px; font-weight: 500; color: var(--espresso);">
+                ${{ total.toFixed(2) }}
+              </div>
+              <div style="font-size: 11px; color: var(--taupe);">Incl. taxes & duties</div>
+            </div>
+          </div>
+
+          <!-- Checkout Button -->
+          <button class="btn-checkout">
+            Proceed to Checkout
+          </button>
+
+          <!-- Trust Badges -->
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--stone);">
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Secure checkout & SSL encrypted</span>
+            </div>
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <span>Free returns within 30 days</span>
+            </div>
+            <div class="trust-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Ships within 2–4 business days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div v-else class="animate-scale" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 24px; text-align: center;">
+      <div class="empty-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="color: var(--taupe);">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/>
+        </svg>
+      </div>
+      <h2 class="font-display" style="font-size: 32px; font-weight: 300; color: var(--espresso); margin-bottom: 12px; letter-spacing: 0.04em;">
+        Your cart is empty
+      </h2>
+      <p style="font-size: 14px; color: var(--mink); margin-bottom: 36px; max-width: 320px; line-height: 1.7;">
+        Discover our curated selection of luxury pieces and add your favourites.
+      </p>
+      <button @click="resetCart"
+        style="background: var(--espresso); color: white; padding: 16px 40px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; border-radius: 2px; transition: all 0.3s ease; font-family: inherit;"
+        onmouseover="this.style.background='var(--bark)'; this.style.transform='translateY(-1px)'"
+        onmouseout="this.style.background='var(--espresso)'; this.style.transform='translateY(0)'">
+        Explore Collection
+      </button>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="border-top: 1px solid var(--stone); padding: 32px 24px; text-align: center; background: white;">
+    <div class="font-display" style="font-size: 18px; letter-spacing: 0.2em; color: var(--espresso); margin-bottom: 8px;">MAISON</div>
+    <p style="font-size: 11px; color: var(--taupe); letter-spacing: 0.06em;">© 2025 · All rights reserved · Crafted with intention</p>
+  </footer>
+</div>
+
+<!-- RESPONSIVE GRID OVERRIDE -->
+<style>
+  @media (min-width: 1024px) {
+    [data-layout="grid"] {
+      grid-template-columns: minmax(0, 1fr) 380px !important;
+    }
+    .desktop-header {
+      display: block !important;
+    }
+  }
+</style>
+
+<script>
+const { createApp, ref, computed, onMounted } = Vue;
+
+const PRODUCTS = [
+  {
+    id: 1,
+    name: 'Cashmere Wool Coat',
+    category: 'Outerwear',
+    variant: 'Ivory / Size M',
+    price: 485.00,
+    image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=300&q=80',
+    quantity: 1
+  },
+  {
+    id: 2,
+    name: 'Leather Crossbody Bag',
+    category: 'Accessories',
+    variant: 'Cognac / Medium',
+    price: 295.00,
+    image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&q=80',
+    quantity: 2
+  },
+  {
+    id: 3,
+    name: 'Silk Slip Dress',
+    category: 'Ready-to-Wear',
+    variant: 'Champagne / Size S',
+    price: 220.00,
+    image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=300&q=80',
+    quantity: 1
+  }
+];
+
+createApp({
+  setup() {
+    const isLoading = ref(true);
+    const cartItems = ref([]);
+    const promoCode = ref('');
+    const promoApplied = ref('');
+    const discount = ref(0);
+    const promoError = ref('');
+    const promoSuccess = ref('');
+
+    const PROMO_CODES = {
+      'MAISON15': 0.15,
+      'WELCOME10': 0.10,
+      'LUXURY20': 0.20
+    };
+
+    // Simulate loading
+    onMounted(() => {
+      setTimeout(() => {
+        cartItems.value = PRODUCTS.map(p => ({ ...p }));
+        isLoading.value = false;
+      }, 1600);
+    });
+
+    const totalItems = computed(() => cartItems.value.reduce((s, i) => s + i.quantity, 0));
+    const subtotal = computed(() => cartItems.value.reduce((s, i) => s + i.price * i.quantity, 0));
+    const shipping = computed(() => subtotal.value >= 200 ? 0 : 18.00);
+    const total = computed(() => subtotal.value + shipping.value - discount.value);
+
+    function increaseQty(item) {
+      item.quantity++;
+    }
+
+    function decreaseQty(item) {
+      if (item.quantity > 1) item.quantity--;
+      else removeItem(item.id);
+    }
+
+    function removeItem(id) {
+      cartItems.value = cartItems.value.filter(i => i.id !== id);
+    }
+
+    function clearCart() {
+      cartItems.value = [];
+      discount.value = 0;
+      promoApplied.value = '';
+    }
+
+    function resetCart() {
+      isLoading.value = true;
+      setTimeout(() => {
+        cartItems.value = PRODUCTS.map(p => ({ ...p }));
+        discount.value = 0;
+        promoApplied.value = '';
+        promoCode.value = '';
+        promoError.value = '';
+        promoSuccess.value = '';
+        isLoading.value = false;
+      }, 1000);
+    }
+
+    function addSampleItem() {
+      const newItem = {
+        id: Date.now(),
+        name: 'Merino Knit Sweater',
+        category: 'Ready-to-Wear',
+        variant: 'Oatmeal / Size M',
+        price: 175.00,
+        image: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=300&q=80',
+        quantity: 1
+      };
+      if (!cartItems.value.find(i => i.name === newItem.name)) {
+        cartItems.value.push(newItem);
+      }
+    }
+
+    function applyPromo() {
+      promoError.value = '';
+      promoSuccess.value = '';
+      if (discount.value > 0) return;
+
+      const code = promoCode.value.trim().toUpperCase();
+      if (!code) { promoError.value = 'Please enter a promo code.'; return; }
+
+      const rate = PROMO_CODES[code];
+      if (rate) {
+        discount.value = subtotal.value * rate;
+        promoApplied.value = code;
+        promoSuccess.value = `Code applied! You saved $${discount.value.toFixed(2)}.`;
+      } else {
+        promoError.value = 'Invalid promo code. Try MAISON15 or WELCOME10.';
+      }
+    }
+
+    return {
+      isLoading, cartItems, promoCode, promoApplied,
+      discount, promoError, promoSuccess,
+      totalItems, subtotal, shipping, total,
+      increaseQty, decreaseQty, removeItem,
+      clearCart, resetCart, addSampleItem, applyPromo
+    };
+  }
+}).mount('#app');
+</script>
+
+<!-- Apply responsive grid layout via JS after mount -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    function applyGrid() {
+      const main = document.querySelector('[style*="grid-template-columns"]');
+      if (!main) return;
+      if (window.innerWidth >= 1024) {
+        main.style.gridTemplateColumns = 'minmax(0, 1fr) 380px';
+      } else {
+        main.style.gridTemplateColumns = '1fr';
+      }
+    }
+    window.addEventListener('resize', applyGrid);
+    setTimeout(applyGrid, 100);
+    setInterval(applyGrid, 500);
+  });
+</script>
+</body>
+</html>

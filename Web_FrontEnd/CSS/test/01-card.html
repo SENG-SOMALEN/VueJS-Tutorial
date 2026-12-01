@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card product</title>
+    <style>
+        *{
+            margin: 0;padding: 0;box-sizing: border-box;font-family: sans-serif;
+        }
+        body{
+            margin: 20px;
+        }
+        .card-container{
+            width: 250px;
+            /* border: 1px solid rgb(31, 31, 146); */
+            border-radius: 7px;
+            padding: 15px;
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+        }
+        .img-contant > img{
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        .txt-contant{
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .btn-contant > button{
+            width: 100%;
+            padding: 10px 0;
+            border-radius: 9px;
+            cursor: pointer;
+            border: none;
+            background-color: #405cf5;
+            color: whitesmoke;
+        }
+            
+    
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="img-contant">
+            <img src="../images/nike_air_force_1_high__white_vast_grey__ao2442_100_0_65274-removebg-preview.png" alt="">
+        </div>
+        <div class="txt-contant">
+            <h2>Nike Air Force 1</h2>
+            <span>$115</span>
+            <div class="btn-contant">
+                <button>Add to cart</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

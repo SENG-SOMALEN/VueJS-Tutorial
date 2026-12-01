@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destructuring Assignment</title>
+</head>
+<body>
+    <script>
+        // ===== Destructuring Assignment =====
+        // destructuring assignment is a new syntax for extracting values from arrays or objects and assigning them to variables.
+        // destructuring assignment is a convenient way to extract values from arrays or objects and assign them to variables.
+        // Destructuring គឺជា Feature មួយដែលអនុញ្ញាតអោយអ្នកយល តម្លៃដែលមាន​​ក្នុង Array ឬ Object ទៅជា variable ផ្សេងគ្នាបានវាផ្ដល់ភាពងាយក្នុងការទាញយកតម្លៃពី Array ឬ Object ។
+
+        // ​====== Example 1 of destructuring assignment with arrays
+        // create an array with 3 elements
+        const my_array = [1, 2, 3]; 
+
+        // destructure the array and assign the values to variables a, b, and c
+        const [a, b, c] = my_array; 
+
+        document.write(`<h1>a = ${a}, b = ${b}, c = ${c}</h1>`);
+
+        // ​====== Example 2 of destructuring assignment with objects
+        // create an object with 3 properties
+        const my_object = {
+            name: 'John',
+            age: 30,
+            city: 'New York'
+        };
+        // destructure the object and assign the values to variables name, age, and city
+        const { name, age, city } = my_object;
+        // if you want to ignore some properties, you can use an empty object literal.
+        const {} = my_object; 
+
+        document.write(`<h1>name = ${name}, age = ${age}, city = ${city}</h1>`);
+        document.write(`<h1>name = ${my_object.name}</h1>`);
+    </script>
+</body>
+</html>

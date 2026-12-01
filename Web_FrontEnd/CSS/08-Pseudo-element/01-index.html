@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-element</title>
+    <style>
+        *{margin: 0;padding: 0;box-sizing: border-box;font-family: Arial, Helvetica, sans-serif;}
+        .content{
+            margin: 10px;
+        }
+        /* before and after */
+        .before > h1{
+            position: relative;
+            display: inline-block; /* make underline fit with content text */
+            
+        }
+        .before > h1::before{
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            content: "";
+            width: 0;
+            height: 2px;
+            background-color: red;
+            transition: all .3s ease-in-out;
+        }
+        .before > h1:hover::before{
+            width: 100%;
+        }
+        /* first-line */
+        .first-line{
+            margin-top: 20px;
+        }
+        .first-line::first-line{
+            background-color: red;
+            color: whitesmoke;
+        }
+        /* first-letter */
+        .first-letter{
+            margin-top: 20px;
+        }
+        .first-letter::first-letter{
+            color: red;
+            font-size: 34px;
+        }
+        /* placeholder */
+        .placeholder{
+            margin-top: 20px;
+        }
+        .placeholder > input::placeholder{
+            color: red;
+            padding-left: 5px;
+        }
+        /* select */
+        .selection{
+            margin-top: 20px;
+        }
+        .selection > h1::selection{
+            background-color: rebeccapurple;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <!-- pseudp::before ::after-->
+        <div class="before">
+            <h1>Hello</h1>
+        </div>
+        <div class="first-line">
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quos officiis velit sunt ratione, corporis iure illo iste optio reiciendis consequuntur error aliquam dolores dicta autem exercitationem laborum, cum sapiente quis.</p>
+        </div>
+        <div class="first-letter">
+            <h1>
+                Text
+            </h1>
+        </div>
+        <div class="placeholder">
+            <input type="text" placeholder="enter name">
+        </div>
+        <div class="selection">
+            <h1>text</h1>
+        </div>
+    </div>
+</body>
+</html>

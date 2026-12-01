@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handling Events</title>
+</head>
+<body>
+    <!-- ================ click and dublerClick event ================ -->
+    <div>
+        <img id="image" src="https://i.pinimg.com/736x/47/7e/ee/477eee2362bc01bc984b7987f7134b2e.jpg" alt="cat meme" width="300px" ><br>
+        <button id="button">change image</button>
+        <button id="buttonBack">Back(dublerClick)</button>
+    </div>
+    <br><br>
+    <!-- ================ change event ================ -->
+    <div>
+        <select id="select">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+        </select>
+    </div>
+    <br><br>
+    <!-- ================ Keypress event ================ -->
+    <input id="input" type="text">
+
+    <br><br>
+    <!-- ================ mouse event ================ -->
+    <p>hover on image</p>
+    <img id="imageMouseover" src="https://i.pinimg.com/736x/06/14/8d/06148df622fc3cd40503593e3b3427d6.jpg" alt="" width="300px">
+
+    <br><br>        
+    <form id="form">
+        <input type="text">
+        <button type="submit">submit</button>
+    </form>
+
+    <!-- ================ JS Code ================ -->
+    <script>
+        // =========​ event =========
+        // # <button onClick = "FunctionHanld()">change image</button>
+        // ## VaraibleElement.event Ex: ( button.onClick )
+        // ### buttonEle.addEventListener("event..", function()=> {});
+
+
+        // # ========= Click and Dublerclick Event =========
+        //​ Click Event ជាប្រភេទ event សំរាប់នៅពេល​ ចុចបញ្ជាលើអ្វីមួយដូចជា button ជាដើម
+        const buttoEle = document.getElementById("button");
+        const buttoBackEle = document.getElementById("buttonBack");
+        const imageEle = document.getElementById("image");
+
+        buttoEle.addEventListener("click", () => {
+            imageEle.style.transition = "all .3s ease-in-out"
+            imageEle.style.width = "500px"
+            imageEle.style.transform = "rotate(360deg)"
+            imageEle.src = "https://i.pinimg.com/736x/c2/4e/bc/c24ebcb2058f189d3e7dba4e49414956.jpg";
+        });  
+        buttoBackEle.addEventListener("dblclick", () => {
+            imageEle.style.transition = "all .3s ease-in-out"
+            imageEle.style.width = "300px"
+            imageEle.style.transform = "rotate(-360deg)"
+            imageEle.src = "https://i.pinimg.com/736x/47/7e/ee/477eee2362bc01bc984b7987f7134b2e.jpg";
+        });
+
+
+        // ## ========= Change Event =========
+        // change ជាប្រភេទ event សំរាប់ពេលផ្លាស់ប្ដូរស់ទិន្នន័យអ្វីមួយលើ ពពួក Input,Select, Textarea
+        const selectEle = document.getElementById("select");
+
+        selectEle.addEventListener("change", (e) => {
+            console.log(e.target.value);
+            
+        });
+
+
+        // ### ========= Keypress Event =========
+        const inputEle = document.getElementById("input");
+
+        // inputEle.addEventListener("keypress", (e) => {
+        //     console.log(e.key);
+        // });
+
+        inputEle.addEventListener("keypress", (e) => {
+            if(e.key === "Enter"){
+                console.log(e.target.value);
+            }
+        });
+
+
+        // #### ========= Load Event =========
+        // load ជាប្រភេទ event ដែលប្រើលើ object ណាមួយចាប់ផ្ដើម load ដូចជា form ជាដើម។
+        window.addEventListener("load", () =>{
+            console.log("page is reload");
+            
+        });
+
+
+        // ##### ========= Mouseover Event =========
+        // mouseover: ជារបគេទ event សរមាប់ដែលអាច អូស mouse កាត់គលើអ្វីមួយែូចជា button 
+        const imagesEle = document.getElementById("imageMouseover");
+
+        imageMouseover.addEventListener("mouseover", () => {
+            imagesEle.setAttribute("src", "https://i.pinimg.com/736x/ff/34/23/ff34234527e3f1eed3ae98d164c02c0e.jpg")
+        });
+
+        imageMouseover.addEventListener("mouseleave", () => {
+            imagesEle.setAttribute("src", "https://i.pinimg.com/736x/06/14/8d/06148df622fc3cd40503593e3b3427d6.jpg")
+        });
+
+
+        // ###### ========= Submit Event =========
+
+        const formEle = document.getElementById("form");
+
+        formEle.addEventListener("submit", () => {
+            alert("submit successflly!")
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navigetion-bar</title>
+    <!-- link icon cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap');
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box; 
+        font-family: "Google Sans Code", monospace;
+    }
+
+    body {
+        background-color: #141414;
+        color: #fff;
+    }
+
+    /* header */
+    .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        background-color: #000; /* Solid black for better contrast */
+        padding: 15px 10%;  
+        border-bottom: 1px solid #333;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    /* logo */
+    .header > .logo a {
+        font-size: 24px;
+        font-weight: bold;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    /* nav-menu */
+    .nav > .menu {
+        display: flex;
+        align-items: center; /* Align items vertically */
+        gap: 10px;
+        list-style: none;
+    }
+
+    .menu > li {
+        padding: 10px 15px;
+        border-radius: 8px;
+        transition: all .3s ease-in;
+    }
+
+    .menu > li:hover {
+        transform: translateY(-2px); /* Subtle lift instead of scale */
+    }
+
+    /* Link Colors - Fixed from Gray to White */
+    .menu > li > a, .dropdown-menu > li > a {
+        text-decoration: none;
+        color: #e0e0e0; /* Off-white for better readability */
+        transition: color 0.3s;
+    }
+
+    .menu > li:hover > a {
+        color: #fff; /* Bright white on hover */
+    }
+
+    /* icon */
+    .fa-solid {
+        font-size: 12px;
+        color: #e0e0e0;
+        margin-left: 5px;
+        transition: all .3s ease-in;
+    }
+
+    .menu > li:hover .fa-solid {
+        transform: rotate(180deg);
+        color: #fff;
+    }
+
+    /* button */
+    .button > button {
+        background-color: #4f46e5; /* Vibrant indigo */
+        border-radius: 8px;
+        border: none;
+        color: #ffffff; /* White text for the button */
+        padding: 10px 23px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all .3s ease-in-out;
+        margin-left: 10px;
+    }
+    .button > button:hover {
+        background-color: #6366f1; /* Lighter indigo on hover */
+        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        transform: scale(1.03);
+    }
+    
+    /* dropdown */
+    .dropdown-container {
+        position: relative;
+    }
+    .dropdown-menu {
+        height: 0px;
+        position: absolute;
+        overflow: hidden;
+        top: 100%;
+        left: 0;
+        list-style: none;
+        background-color: #262626;
+        border-radius: 8px;
+        width: 160px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        transition: all .3s ease-in-out;
+    }
+    .dropdown-menu > li {
+        padding: 10px 20px;
+        transition: all .3s ease-in-out;
+    }
+    .dropdown-menu > li:hover {
+        background-color: #3f3f3f;
+    }
+    .dropdown-container:hover .dropdown-menu {
+        height: 140px;
+        padding: 10px 0;
+    }
+
+    /* responsive mobile phone */
+</style>
+    </style>
+</head>
+<body>
+    <!-- header -->
+    <header class="header">
+        <div class="logo"><a>E-commerce</a></div>
+        <nav class="nav">
+            <ul class="menu">
+                <li><a href="">Contact</a></li>
+                <li><a href="">Skill</a></li>
+                <li class="dropdown-container">
+                    <a href="">Portfolio</a>
+                    <i class="fa-solid fa-caret-down"></i>
+                    <ul class="dropdown-menu">
+                        <li><a href="">Html</a></li>
+                        <li><a href="">Javascript</a></li>
+                        <li><a href="">Css</a></li>
+                    </ul>
+                </li>
+                <li><a href="">About</a></li>
+                <div class="button"><button>Sign In</button></div>
+            </ul>
+        </nav>
+    </header>
+</body>
+</html>

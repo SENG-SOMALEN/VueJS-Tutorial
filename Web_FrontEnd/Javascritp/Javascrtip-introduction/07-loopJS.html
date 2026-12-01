@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop in JavaScript</title>
+    <style>
+        .box {
+            width: 50px;
+            height: 50px;
+            background-color: lightblue;
+            display: inline-block;
+            margin: 5px;
+            text-align: center;
+            line-height: 50px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <script>
+
+        let num = 5;
+        // for (let i = 1; i <= num; i++) {
+        //     console.log(i);
+        // }
+
+
+        let i = 1;
+        // while( i <= num ){
+        //     document.write("<div class='box'>" + i + "</div>");
+        //     i++;
+        // }
+
+        do {
+            document.write("<div class='box'>" + i + "</div>");
+            i++;
+        } while (i <= num);
+    </script>
+</body>
+</html>

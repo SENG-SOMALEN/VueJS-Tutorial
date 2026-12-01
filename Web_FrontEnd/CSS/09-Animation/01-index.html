@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>😶‍🌫️Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* .box {
+            width: 100px;
+            height: 100px;
+            background: red;
+            text-align: center;
+            padding: 10px;
+            border-radius: 100%;
+            color: aliceblue;
+            margin: 10px;
+            animation: run 2s infinite alternate linear;
+            animation: anima 2s infinite alternate linear
+        } */
+
+        .banner {
+            width: 900px;
+            height: 200px;
+            background-color: red;
+            margin: auto;
+            animation: change 20s infinite alternate linear;
+            animation-delay: 2ms;
+        }
+
+        @keyframes run {
+            from {
+                /* transform: translateX(0); */
+                /* transform: rotate(0deg); */
+                transform: scale(0);
+                background-color: black;
+                opacity: 0;
+            }
+
+            to {
+                /* transform: translateX(500px); */
+                /* transform: rotate(360deg); */
+                transform: scale(1);
+                background-color: blue;
+                opacity: 1;
+            }
+        }
+
+        @keyframes anima {
+            0% {
+                background-color: red;
+                transform: scale(0);
+            }
+
+            50% {
+                background-color: blue;
+                transform: scale(.5);
+            }
+
+            100% {
+                background-color: green;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes change {
+            0% {
+                background-image: url("https://i.pinimg.com/1200x/6d/ea/24/6dea249925c036dbab5d4e9a46d07044.jpg");
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+            50% {
+                background-image: url("https://i.pinimg.com/1200x/08/af/22/08af22c8819ac35e7c0319b5f33b97f7.jpg");
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+            100% {
+                background-image: url("https://i.pinimg.com/1200x/6d/ea/24/6dea249925c036dbab5d4e9a46d07044.jpg");
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1 style="text-align: center; margin: 10px;">Hello👋</h1>
+    </div>
+    <div class="banner">
+
+    </div>  
+</body>
+
+</html>

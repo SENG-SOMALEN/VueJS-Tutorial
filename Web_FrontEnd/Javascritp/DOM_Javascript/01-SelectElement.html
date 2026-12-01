@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Oject Model</title>
+</head>
+<body>
+    <h1 id="txt">Hello</h1>
+    <button id="dom">Click Me</button>
+
+    <h1 class="txtContent">Hello</h1>
+
+    <!-- javascrtip -->
+    <script>
+        // === === Document Oject Model === ===
+        // select element by ID ( getElementById ) 
+        const buttonEle = document.getElementById("dom");
+        const textEle = document.getElementById("txt");
+        // select element by Class ID or Element  ( querySelector, querySelectorAll )
+        const txtContentClass = document.querySelector(".txtContent");
+        const txtContentID = document.querySelector("#txt");
+        const elementh1 = document.querySelector("h1");
+
+        const allElement = document.querySelectorAll("h1");
+
+        console.log(elementh1);
+        console.log("Into Array", allElement);
+        
+        
+        
+        buttonEle.addEventListener("click", () => {
+            textEle.textContent = "Hello Bro!"
+        })
+    </script>
+</body>
+</html>

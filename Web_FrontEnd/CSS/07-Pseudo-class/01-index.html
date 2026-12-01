@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pseudo-Class</title>
+    <style>
+        *{
+            margin: 0;padding: 0;box-sizing: border-box;font-family: Arial, Helvetica, sans-serif;
+        }
+        .content{
+            margin: 10px;
+        }
+        /* hover */
+        .hover{
+            position: relative;
+            margin-top: 20px;
+            width: 200px;
+            height: 50px;
+            background: red;
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+            border-radius: 10px;
+        }
+        .hover > h1{
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: whitesmoke;
+        }
+        .hover:hover{
+            width: 100%;
+            background: blue;
+        }
+        /* focus */
+        .focus{
+            margin-top: 20px;
+        }
+        .focus > input{
+            transition: all 0.3s ease-in-out;
+        }
+        .focus > input:focus{
+            border-radius: 5px;
+            padding: 10px;
+        }
+        /* active */
+        .active{
+            margin-top: 20px;
+            transition: all .5s ease-in-out;
+        }
+        .active > button:active{
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+        }
+        /* ntn-child */
+        .ntn-child{
+            margin-top: 20px;
+        }
+        .ntn-child > ul > li:first-child{
+            color: rebeccapurple;
+        }
+        .ntn-child > ul > li:last-child{
+            color: red;
+        }
+        .ntn-child > ul > li:nth-child(odd){
+            color: aquamarine;
+            background-color: chocolate;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <!-- pseudo:hover -->
+        <div class="hover">
+            <h1>Hover</h1>
+        </div>
+        <!-- pseudo:focus -->
+        <div class="focus">
+            <input type="text">
+        </div>
+        <!-- pseudo:active -->
+        <div class="active">
+            <button type="submit">Click ne</button>
+        </div>
+        <!-- pseudo:ntn-child -->
+        <div class="ntn-child">
+            <ul>
+                <li>item1</li>
+                <li>item2</li>
+                <li>item3</li>
+                <li>item4</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

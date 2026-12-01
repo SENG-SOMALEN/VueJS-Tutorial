@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <!-- link bs-css -->
+    <link rel="stylesheet" href="../bootstrap-5.3.8-dist/css/bootstrap.css">
+    <!-- icon line -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="container vh-100">
+        <main class="row  h-100">
+            <section class="col-2 bg-primary" >
+                <div class="d-flex flex-column align-items-center py-4 h-100">
+                    <!-- profile user -->
+                    <div>
+                        <div class="d-flex justify-content-center">
+                            <img class="img-fluid rounded-circle" style="width: 100px; height: 100px;" src="../images/profile.jpg" alt="profile">
+                        </div>
+                        <h4 class="mt-2">SENG SOMALEN</h4>
+                        <p class="small">example@gmail.com</p>
+                    </div>
+                    <!-- sidebar menu -->
+                    <div class="mt-2">   
+                        <div class="mt-4"><a class="text-light text-decoration-none" href="#">🏠 Dashboard</a></div>
+                        <div class="mt-4"><a class="text-light text-decoration-none" href="#">👤 My Profile</a></div>
+                        <div class="mt-4"><a class="text-light text-decoration-none" href="#">✏️ Edit Profile</a></div>
+                        <div class="mt-4"><a class="text-light text-decoration-none" href="#">🔐 Change Password</a></div>
+                        <div class="mt-4"><a class="text-light text-decoration-none" href="#">📁 My Activities / History</a></div>
+                        <div class="mt-4"><a class="text-light text-decoration-none" href="#">🔔 Notifications</a></div>
+                        <div class="mt-4"><a class="text-light text-decoration-none" href="#">⚙️ Settings</a></div>
+                    </div>
+                    <div class="mt-5">
+                        <button class="btn btn-danger mt-3">Logout</button>
+                    </div>
+                </div>
+            </section>
+            <aside class="col-10 bg-info p-0">
+                <header class="text-bg-light d-flex justify-content-between align-items-center p-3">
+                    <h2>Welcome, Seng Somalen</h2>
+                    <div class="d-flex justify-content-center align-items-center gap-3">
+                        <div class="d-flex justify-content-center align-items-center rounded-5 overflow-hidden border border-2" style="width: 350px; height: 40px;">
+                            <input type="search"id="searchInput" class="form-control rounded-0 border-0" placeholder="Search..." style="height: 40px;">
+                            <div class="bg-light px-3" style="height: 40px;"><i class="bi bi-search fs-4"></i></div>
+                        </div>
+                        <i class="bi bi-bell position-relative">
+                        <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle">
+                            <span class="visually-hidden">New alerts</span>
+                        </span>
+                        </i>
+                    </div>
+                </header>
+                <div class="container">
+                    <div class="row g-1 text-bg-light mt-3 p-2 rounded-2 w-100">
+                        <div class="col-12 col-md-3">
+                            <div class=" border border-2 d-flex align-items-center p-3 gap-4 rounded-4 w-100">
+                                <div class="bg-secondary d-flex justify-content-center align-items-center rounded-3" style="width: 60px; height: 45px;">
+                                    <i class="bi bi-backpack4 fs-4"></i>
+                                </div>
+                                <div>
+                                    <h3>Products</h3>
+                                    <p>150</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <div class=" border border-2 d-flex align-items-center p-3 gap-4 rounded-4 w-100">
+                                <div class="bg-secondary d-flex justify-content-center align-items-center rounded-3" style="width: 60px; height: 45px;">
+                                    <i class="bi bi-backpack4 fs-4"></i>
+                                </div>
+                                <div>
+                                    <h3>Products</h3>
+                                    <p>150</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <div class=" border border-2 d-flex align-items-center p-3 gap-4 rounded-4 w-100">
+                                <div class="bg-secondary d-flex justify-content-center align-items-center rounded-3" style="width: 60px; height: 45px;">
+                                    <i class="bi bi-backpack4 fs-4"></i>
+                                </div>
+                                <div>
+                                    <h3>Products</h3>
+                                    <p>150</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <div class=" border border-2 d-flex align-items-center p-3 gap-4 rounded-4 w-100">
+                                <div class="bg-secondary d-flex justify-content-center align-items-center rounded-3" style="width: 60px; height: 45px;">
+                                    <i class="bi bi-backpack4 fs-4"></i>
+                                </div>
+                                <div>
+                                    <h3>Products</h3>
+                                    <p>150</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12 col-md-4" style="width: 10rem;">
+                            <div class="w-100">
+                                <div class="border border-1 p-3 rounded-2" style="width: 11rem;">
+                                    <h6>No of users <i class="ms-4 bi bi-three-dots-vertical"></i></h6>
+                                    <div class="bg-secondary d-flex justify-content-center align-items-center rounded-3" style="width: 60px; height: 45px;">
+                                        <i class="bi bi-backpack4 fs-4"></i>
+                                    </div>
+                                    <span>120K</span>
+                                    <p>Total Customers</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4" style="width: 10rem;">
+                            <div class="w-100">
+                                <div class="border border-1">
+                                    <h6>Inventory Valus</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+</body>
+</html>

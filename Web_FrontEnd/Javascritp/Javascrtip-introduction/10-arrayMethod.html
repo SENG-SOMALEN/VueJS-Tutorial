@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Method</title>
+</head>
+<body>
+    <script>
+        let myarr = ["apple", "banana"];
+        console.table(myarr); // ["apple", "banana"]
+
+        // ====== push method ======
+        // push method is used to add an element to the end of an array.
+        myarr.push("orange");
+        console.table(myarr); // ["apple", "banana", "orange"]
+
+        // ====== pop method ======
+        // pop method is used to remove the last element from an array.
+        myarr.pop();
+        console.table(myarr); // ["apple", "banana"]
+
+        // ====== shift method ======
+        // shift method is used to remove the first element from an array.
+        myarr.shift();
+        console.table(myarr); // ["banana"]
+
+        // ====== unshift method ======
+        // unshift method is used to add an element to the beginning of an array.
+        myarr.unshift("grape");
+        console.table(myarr); // ["grape", "banana"]
+
+        // ====== concat method ======
+        // concat method is used to merge two or more arrays.
+        let myarr2 = ["kiwi", "melon"];
+        let myarr3 = myarr.concat(myarr2);
+        console.table(myarr3); // ["grape", "banana", "kiwi", "melon"]
+
+        // ====== splice method ======
+        // splice method is used to add or remove elements from an array.
+        // myarr3.splice(start, deleteCount, item1, item2, ...);
+        // myarr3.splice(2, 0, "orange"); // add "orange" at index 2
+        myarr3.splice(2, 1); // remove 1 element at index 2
+        console.table(myarr3); // ["grape", "banana", "melon"]
+
+    </script>
+</body>
+</html>

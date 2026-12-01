@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>navigetion-bar</title>
+    <!-- link icon cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; 
+            font-family: "Google Sans Code", monospace;
+        }
+        body {
+            background-color: #141414;
+            color: #fff;
+        }
+        /* header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 25px 10%;  
+            border-bottom: 1px solid rgb(121, 118, 118);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        /* logo */
+        .header > .logo {
+            font-size: 24px;
+        }
+        /* nav-menu */
+        .nav > .menu {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+        }
+        .menu > li {
+            padding: 10px 23px;
+            border-radius: 8px;
+            transition: all .3s ease-in;
+        }
+        .menu > li:hover {
+            background-color: rgb(68, 67, 67);
+            color: whitesmoke;
+            transform: scale(1.1);
+        }
+        .menu > li > a {
+            text-decoration: none;
+            color: gray;
+        }
+        /* icon */
+        .fa-solid {
+            font-size: small;
+        }
+        /* button */
+        .menu > .button {
+            display: flex;
+            margin-left: 10px;
+        }
+        .button > button {
+            background-color: rgb(47, 51, 174);
+            border-radius: 8px;
+            border: none;
+            color: gray;
+            padding: 10px 23px;
+            cursor: pointer;
+            transition: all .3s ease-in-out;
+        }
+        .button > button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- header -->
+    <header class="header">
+        <div class="logo"><a>E-commerce</a></div>
+        <nav class="nav">
+            <ul class="menu">
+                <li><a href="">Contact</a></li>
+                <li><a href="">Skill</a></li>
+                <li><a href="">Portfolio <i class="fa-solid fa-arrow-down"></i></a></li>
+                <li><a href="">About</a></li>
+                <div class="button"><button>Sign In</button></div>
+            </ul>
+        </nav>
+    </header>
+</body>
+</html>

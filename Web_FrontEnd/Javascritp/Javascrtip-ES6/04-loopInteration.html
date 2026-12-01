@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loop and Interation</title>
+</head>
+<body>
+    <script>
+        // Array
+        const array = [1, 3, 6, 10, 20, 30];
+        const Arrobject = [
+            {id: 1, name: "john", age: 20},
+            {id: 2, name: "luna", age: 15}
+        ]
+
+        // ====== for..of ======
+        // The for...of loop in JavaScript is used to iterate directly over the values of an iterable object, such as arrays, strings, maps, and sets.
+        // Example for of:
+        console.log("==== for of ====")
+
+        for (const value of array) {
+            console.log(value)
+        }
+
+        for (const value of Arrobject) {
+            console.log(value);
+        }
+
+
+        // ====== for in ======
+        // The for...in loop in JavaScript is used to iterate over the enumerable properties (keys) of an object,
+        // Example for in:
+        console.log("==== for in ====");
+
+        for (const index in array) {
+            console.log(`index: ${index} value: ${array[index]}`)
+        }
+
+        for (const key in Arrobject) {
+            console.log(`${Arrobject[0].name}`);
+        }
+
+
+        // ======= forEach ======
+        // The forEach() method in JavaScript is a built-in function used to iterate over the elements of an array, executing a provided callback function once for each element.
+        // syntax: forEach((value, index, array) => {})
+        // Example forEach:
+        console.log("==== forEach ====");
+        // array
+        array.forEach((item) => {
+            console.log(item);
+        });
+        // array object
+        Arrobject.forEach((item, index, array) => {
+            console.log(item);
+            console.log(index);
+            console.log(array);
+            console.log(item.name);
+        });
+
+
+        // === === Map === ===
+        // syntax: map((value, index, array) => {})
+        // Example map
+        console.log("==== map ====");
+        // array
+        array.map(item => {
+            // console.log(item);
+            console.log(item * 2);
+            document.write(`<h1>${item * 2}</>`)
+        })
+        // object
+        Arrobject.map(item => {
+            console.log(item);
+            console.log(item.name);
+        })
+
+
+        // === === filter === ===
+
+        // Example filter:
+        const evenNumber = array.filter(num => num % 2 === 0)
+        document.write(`<h1>${evenNumber}</h1>`)
+
+        const checkAge = Arrobject.filter(user => user.age >= 18);
+        document.write(JSON.stringify(checkAge))
+
+
+        // == == Reduce == ==
+        // Example reduce:
+        const sum = array.reduce((acc, curr) => acc + curr, 0);
+        console.log(`sum: ${sum}`);
+        
+    </script>
+</body>
+</html>

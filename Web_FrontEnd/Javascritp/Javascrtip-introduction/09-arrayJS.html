@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array in JavaScript</title>
+</head>
+<body>
+    <h1>Array Practice </h1>
+    <script>
+        // array is a data structure that can hold multiple values at once.
+        // array is a collection of data that can be of any type.
+        // array is a list of values that can be of any type.
+
+        // ======= array one-dimensional =======
+        const arrID = [1, 2, 3, 4, 5];
+
+        // for (let i = 0; i < arrID.length; i++) {
+        //     document.write(`<h1>${arrID[i]} </h1>`);
+        // }
+
+        document.write(`<h1>One-dimensional Array</h1>`);
+        arrID.map((item)=> {
+            document.write(`<h1>${item} </h1>`);
+        })
+        
+        //  ======= array multiple-dimensional =======
+        const arrMullile = [
+            [10, 20, 30],
+            [40, 50, 60],
+            [70, 80, 90]
+        ]
+
+        // for (let i = 0; i < arrMullile.length; i++) {
+        //     for (let j = 0; j < arrMullile[i].length; j++) {
+        //         document.write(`<h1>${arrMullile[i][j]} </h1>`);
+        //     }
+        // };
+        document.write(`<h1>Multiple-dimensional Array</h1>`);
+        arrMullile.map((item)=> {
+            item.map((subItem)=> {
+                document.write(`<h1>${subItem} </h1>`);
+            })
+        })
+
+        // ======= array of objects or associate array =======
+        const users = [
+            {id: 1, name: "john", age: 30}, // object literal
+            {id: 2, name: "jane", age: 25},
+            {id: 3, name: "doe", age: 35}
+        ]
+        
+        console.log(typeof users);
+        document.write(`<h1>Array of Objects</h1>`);
+        // for (let i = 0; i < users.length; i++) {
+        //     document.write(`<h1>${users[i].id} - ${users[i].name} - ${users[i].age} </h1>`);
+        // };
+
+        users.map((user, index)=> {
+            document.write(`<h1>product #${index + 1}</h1>`);
+            document.write(`<h1>${user.id} - ${user.name} - ${user.age} </h1>`);
+        })
+    </script>
+</body>
+</html>

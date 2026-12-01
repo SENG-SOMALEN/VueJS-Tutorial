@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice-02</title>
+</head>
+<body>
+    <script>
+        let oop = prompt("Enter your score(oop):");
+        let web = prompt("Enter your score(web):");
+        let math = prompt("Enter your score(math):");
+        let eng = prompt("Enter your score(eng):");
+        let html = prompt("Enter your score(html):");
+
+        const total = parseFloat(oop) + parseFloat(web) + parseFloat(math) + parseFloat(eng) + parseFloat(html);
+
+        const average = total / 5;
+
+        document.write("OOP: " + oop + "<br>");
+        document.write("Web: " + web + "<br>");
+        document.write("Math: " + math + "<br>");
+        document.write("English: " + eng + "<br>");
+        document.write("HTML: " + html + "<br>");
+        document.write("<hr>");
+        document.write("Total: " + total + "<br>");
+        document.write("Average: " + average.toFixed(2) + "<br>");
+
+
+        document.write("<hr>");
+        document.write("<table border='1' cellpadding='5' cellspacing='0'>")
+        document.write("<thead>")
+        document.write("<tr>")
+        document.write("<th>Product code</th>")
+        document.write("<th>Product name</th>")
+        document.write("<th>Product Qty</th>")
+        document.write("<th>Unit Price</th>")
+        document.write("<th>Total Price</th>")
+        document.write("</tr>")
+        document.write("</thead>")
+        document.write("<tbody>")
+        document.write("<tr>")
+        document.write("<td>001</td>")
+        document.write("<td>Laptop</td>")
+        document.write("<td>2</td>")
+        document.write("<td>50000</td>")
+        document.write("<td>100000</td>")
+        document.write("</tr>")
+        document.write("<tr>")
+        document.write("<td>002</td>")
+        document.write("<td>Mobile</td>")
+        document.write("<td>3</td>")
+        document.write("<td>20000</td>")
+        document.write("<td>60000</td>")
+        document.write("</tr>")
+        document.write("</tbody>")
+        document.write("</table>")
+    </script>
+</body>
+</html>

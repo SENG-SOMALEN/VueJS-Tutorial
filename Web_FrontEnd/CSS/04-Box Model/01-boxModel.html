@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📦Box Model</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+        body {
+            margin-left: 20px;
+            margin-top: 20px;
+        }
+
+        .container-box {
+            background-color: white;
+            border: 1px solid gray;
+            width: 250px;
+            overflow: hidden;
+            border-radius: 7px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .container-image-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(47, 47, 47);
+        }
+        /* .container-image {
+            text-align: center;
+            background-color: rgba(167, 174, 31, 0);
+            border-radius: 50%;
+            width: 90px;
+            height: 90px;
+            border: 1px solid gray;
+            text-align: start;
+        } */
+        .container-image img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        /* Container text styles */
+        .container-text {
+            margin-top: 10px;
+            text-align: start;
+        }
+        .container-text h2 {
+            font-size: 24px;
+            text-align: start;
+            margin: 10px 0;
+        }
+
+        .container-text p {
+            text-align: start;
+            font-weight: bold;
+        }
+        .container-text .btn {
+            margin-top: 10px;
+        }
+        .container-text .btn > button {
+            padding: 10px 20px;
+            border: none;
+            background-color: rgb(37, 9, 192);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>    
+</head>
+
+<body>
+    <div class="container-box">
+        <div class="container-image-box">
+            <div class="container-image">
+                <img src="../images/nike_air_force_1_high__white_vast_grey__ao2442_100_0_65274-removebg-preview.png" alt="nike">
+            </div>
+        </div>
+        <div class="container-text">
+            <h2>📦Nike Air Force 1</h2>
+            <p>$115</p>
+            <div class="btn">
+                <button>Add to card</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

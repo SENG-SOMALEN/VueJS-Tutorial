@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offcanvas</title>
+    <link rel="stylesheet" href="../bootstrap-5.3.8-dist/css/bootstrap.css">
+</head>
+
+<body>
+    <!-- sidbar -->
+    <button class="btn btn-primary float-end" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling"
+    aria-controls="offcanvasScrolling">Menu</button>
+
+    <div class="offcanvas offcanvas-start w-75 d-md-none" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1"
+        id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
+        <div class="offcanvas-header text-bg-dark">
+            <h5 class="offcanvas-title" id="offcanvasScrollingLabel">E-com</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <ul class="nav d-flex flex-column">
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="">Contact</a>
+                </li>
+                <!-- dropdown -->
+                <li class="btn-group">
+                    <button type="button" class="btn dropdown-toggle border-0 text-start" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Danger
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Separated link</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="">Project</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!-- js -->
+    <script src="../bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
